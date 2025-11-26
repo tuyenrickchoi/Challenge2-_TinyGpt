@@ -1,0 +1,43 @@
+checkpoint:
+  keep_last_n: 3
+  save_dir: outputs/checkpoints
+  save_interval: 1000
+data:
+  processed_path: data/processed
+  raw_path: data/raw/cooking.txt
+  tokenizer_min_pair_freq: 2
+  tokenizer_min_word_freq: 2
+  tokenizer_type: bytebpe
+  tokenizer_vocab_size: 2000
+  train_split: 0.9
+  val_split: 0.1
+device: cpu
+generation:
+  max_new_tokens: 300
+  num_samples: 5
+  repetition_penalty: 1.2
+  temperature: 0.4
+  top_k: 25
+model:
+  bias: false
+  block_size: 128
+  dropout: 0.1
+  n_embd: 256
+  n_head: 4
+  n_layer: 4
+  vocab_size: 2000
+output:
+  log_dir: outputs/logs
+  samples_dir: outputs/samples
+seed: 42
+training:
+  batch_size: 8
+  eval_interval: 1000
+  eval_iters: 100
+  grad_clip: 1.0
+  learning_rate: 0.0001
+  log_interval: 100
+  lr_decay_iters: 40000
+  max_iters: 40000
+  min_lr: 1.0e-05
+  warmup_iters: 1000

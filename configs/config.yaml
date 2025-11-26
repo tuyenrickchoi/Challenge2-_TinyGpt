@@ -1,0 +1,58 @@
+# Tiny-GPT Configuration for Cooking Domain
+
+# Data configuration
+data:
+  raw_path: "data/raw/cooking.txt"
+  processed_path: "data/processed"
+  train_split: 0.9
+  val_split: 0.1
+  tokenizer_type: "bytebpe"  # byte-level BPE for stable vocabulary
+  tokenizer_min_word_freq: 2  # Minimum word frequency for wordchar tokenizer
+  tokenizer_vocab_size: 2000  # Target vocab size for ByteBPE
+  tokenizer_min_pair_freq: 2  # Minimum pair frequency for BPE merges
+  
+# Model architecture (optimized for CPU training)
+model:
+  vocab_size: null  # Will be set based on tokenizer
+  n_embd: 256
+  n_head: 4
+  n_layer: 4
+  block_size: 128   # Longer context for full recipes
+  dropout: 0.1      # Dropout for regularization
+  bias: false       # Use bias in Linear layers
+  
+# Training configuration (longer training for convergence)
+training:
+  batch_size: 8     # Adjust based on memory capacity
+  learning_rate: 1e-4
+  max_iters: 40000  # 40k steps (within 30k-50k target)
+  eval_interval: 1000
+  eval_iters: 100
+  log_interval: 100
+  warmup_iters: 1000
+  lr_decay_iters: 40000
+  min_lr: 1e-5
+  grad_clip: 1.0
+  
+# Generation configuration
+generation:
+  max_new_tokens: 300
+  temperature: 0.4  # Lowered for more deterministic/coherent generation
+  top_k: 25         # Reduced for better quality (fewer random tokens)
+  repetition_penalty: 1.2  # Penalize repetition (1.0 = no penalty, >1.0 = penalty)
+  num_samples: 5
+  
+# Checkpoint configuration
+checkpoint:
+  save_dir: "outputs/checkpoints"
+  save_interval: 1000
+  keep_last_n: 3
+  
+# Output configuration
+output:
+  samples_dir: "outputs/samples"
+  log_dir: "outputs/logs"
+  
+# Device configuration
+device: "cpu"  # "cuda" or "cpu"
+seed: 42

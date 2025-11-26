@@ -1,0 +1,5 @@
+Iteration: 26000
+Train Loss: 1.5186
+Train Perplexity: 4.57
+Val Loss: 1.6255
+Val Perplexity: 5.08
